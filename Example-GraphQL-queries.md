@@ -74,6 +74,7 @@ query getWorkflowRuns {
     }
   ) {
     id
+    owner_user_id
     started_at
     inputs_json
     status
@@ -82,27 +83,37 @@ query getWorkflowRuns {
 }
 ```
 
-Then query for entities produced by that run ID:
+Then query for entities produced by that run ID and get all required info:
 
 ```gql
 query getConsensusGenomes {
-  consensusGenomes (
-    where: {
-      producing_run_id: {
-        _in: [ <IDs from the query above> ]
+  consensusGenomes {
+    metrics {
+      edges {
+        node {
+          totalReads
+          gcPercent
+          nActg
+        }
       }
     }
-  ) {
     sequenceRead {
       id
+      protocol
+      technology
       sample {
+        id
         name
-          metadatas {
+        description
+        metadatas {
           edges {
             node {
-              ...
+              value
             }
           }
+        }
+        hostTaxon {
+          name
         }
       }
     }
