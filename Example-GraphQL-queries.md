@@ -87,7 +87,9 @@ Then query for entities produced by that run ID and get all required info:
 
 ```gql
 query getConsensusGenomes {
-  consensusGenomes {
+  consensusGenomes(where: {
+    producingRunId: { _in: [ <IDs from query above> ] }
+  }) {
     metrics {
       edges {
         node {
