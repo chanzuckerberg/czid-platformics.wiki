@@ -16,14 +16,14 @@
 
 ```gql
 query getSampleCount {
-	samplesAggregate(where: {
-		collectionId: { _eq: 444 }
-		old_sample_id: { _eq: null }  # will be added in the future
-	}) {
-		aggregate {
-			count
-		}
-	}
+  samplesAggregate(where: {
+    collectionId: { _eq: 444 }
+    old_sample_id: { _eq: null }  # will be added in the future
+  }) {
+    aggregate {
+      count
+    }
+  }
 }
 ```
 
@@ -31,16 +31,16 @@ query getSampleCount {
 
 ```gql
 query getReadsStats {
-	metricsConsensusGenomesAggregate(where: {
-		collectionId: { _eq: 444 }
-	}) {
-		aggregate {
-			avg {
-				mappedReads
-				totalReads
-			}
-		}
-	}
+  metricsConsensusGenomesAggregate(where: {
+    collectionId: { _eq: 444 }
+  }) {
+    aggregate {
+      avg {
+        mappedReads
+        totalReads
+      }
+    }
+  }
 }
 ```
 
@@ -54,7 +54,7 @@ query getMetadataForProject {
   metadatas (where: {
     collectionId: { _eq: 444 }
   }) {
-		field  # structure of metadata in flux
+    field  # structure of metadatas in flux
     value
   }
 }
@@ -67,18 +67,18 @@ First get workflow run IDs of interest:
 
 ```gql
 query getWorkflowRuns {
-	runs (
-		where: {
-			deprecated: { _eq: false },
-			collection_id: { _in: [ 123, 456 ] } # or `_eq: 123` for one project
-		}
-	) {
-		id
-		started_at
-		inputs_json
-		status
-		workflow_version
-	}
+  runs (
+    where: {
+      deprecated: { _eq: false },
+      collection_id: { _in: [ 123, 456 ] } # or `_eq: 123` for one project
+    }
+  ) {
+    id
+    started_at
+    inputs_json
+    status
+    workflow_version
+  }
 }
 ```
 
@@ -86,27 +86,27 @@ Then query for entities produced by that run ID:
 
 ```gql
 query getConsensusGenomes {
-	consensusGenomes (
-		where: {
-			producing_run_id: {
-				_in: [ <IDs from the query above> ]
-			}
-		}
-	) {
-		sequenceRead {
-			id
-			sample {
-				name
-			  	metadatas {
-					edges {
-						node {
-							...
-						}
-					}
-				}
-			}
-		}
-	}
+  consensusGenomes (
+    where: {
+      producing_run_id: {
+        _in: [ <IDs from the query above> ]
+      }
+    }
+  ) {
+    sequenceRead {
+      id
+      sample {
+        name
+          metadatas {
+          edges {
+            node {
+              ...
+            }
+          }
+        }
+      }
+    }
+  }
 }
 ```
 
@@ -126,18 +126,18 @@ First mutation to create the entity:
 ```gql
 mutation CreateSequencingRead {
   createSequencingRead(
-	input: {
-	  collectionId: 444
-	  hasErcc: true
-	  nucleicAcid: DNA
-	  protocol: TARGETED
-	  technology: Illumina
-	  sampleId: "018bd904-7082-76d8-8350-61fbbe04d65a"
-	}
+    input: {
+      collectionId: 444
+      hasErcc: true
+      nucleicAcid: DNA
+      protocol: TARGETED
+      technology: Illumina
+      sampleId: "018bd904-7082-76d8-8350-61fbbe04d65a"
+    }
   ) {
-	id
-	protocol
-	technology
+    id
+    protocol
+    technology
   }
 }
 ```
@@ -147,20 +147,20 @@ Pass in the id from the first mutation to the second mutation, which creates the
 ```gql
 mutation uploadFile {
   uploadFile(
-	file: {name: "hello.fastq.gz", fileFormat: "fastq"}
-	entityFieldName: "r1_file"
-	entityId: "018bd906-1fcb-7670-8daa-494427743f75"
+    file: {name: "hello.fastq.gz", fileFormat: "fastq"}
+    entityFieldName: "r1_file"
+    entityId: "018bd906-1fcb-7670-8daa-494427743f75"
   ) {
-	file {
-	  id
-	  namespace
-	  protocol
-	  status
-	}
-	credentials {
-	  accessKeyId
-	  secretAccessKey
-	}
+    file {
+      id
+      namespace
+      protocol
+      status
+    }
+    credentials {
+      accessKeyId
+      secretAccessKey
+    }
   }
 }
 ```
@@ -170,8 +170,8 @@ When the file is uploaded, mark it as complete:
 ```gql
 mutation markComplete {
   markUploadComplete(fileId: "018b724d-753b-798b-a07f-a9560ed38e40") {
-	id
-	namespace
+    id
+    namespace
   }
 }
 ```
@@ -185,23 +185,23 @@ For our first pass at supporting WGS in next gen, we’ll follow the existing pa
 ```gql
 mutation createFile {
   createFile(
-	entityFieldName: "r1_file"
-	entityId: "018bd906-1fcb-7670-8daa-494427743f75"
-	file: {
-	  name: "helloooo",
-	  protocol: "S3",
-	  namespace: "local-bucket",
-	  path: "some/path/to/myfile.fastq"
-	  fileFormat: "fastq"
-	}
+    entityFieldName: "r1_file"
+    entityId: "018bd906-1fcb-7670-8daa-494427743f75"
+    file: {
+      name: "helloooo",
+      protocol: "S3",
+      namespace: "local-bucket",
+      path: "some/path/to/myfile.fastq"
+      fileFormat: "fastq"
+    }
   ) {
-	entityFieldName
-	fileFormat
-	namespace
-	path
-	protocol
-	size
-	status
+    entityFieldName
+    fileFormat
+    namespace
+    path
+    protocol
+    size
+    status
   }
 }
 ```
@@ -293,8 +293,9 @@ https://clades.nextstrain.org
     &dataset-name=sars-cov-2
     ?input-tree=SIGNED_URL_TREE
     &input-fasta=SIGNED_URL_CONCATENATED_FASTA
-Then open that link in a new tab and Nextclade will use the signed URLs to run the analysis it needs in the browser (it can do that because our bucket’s CORS setting are such that we explicitly allow the Nextclade domain to do that).
 ```
+
+Then open that link in a new tab and Nextclade will use the signed URLs to run the analysis it needs in the browser (it can do that because our bucket’s CORS setting are such that we explicitly allow the Nextclade domain to do that).
 
 ---
 
@@ -308,8 +309,8 @@ Sample query (alternatively, you can fetch the `intermediate_outputs` attribute 
 ```gql
 query getDownloadLink {
   consensusGenomes (where: {
-		id: { _eq: "uuid-here" }
-	}) {
+    id: { _eq: "uuid-here" }
+  }) {
     intermediate_outputs {
       downloadLink {
         url
@@ -340,12 +341,12 @@ In NextGen, this no longer goes through the bulk downloads system. Instead, FE m
 ```gql
 query GetCGMetrics {
   metricsConsensusGenomes (where: {
-	consensusGenome: { id: { _in: ["018c6a24-1cbd-77fa-b123-73ebcc9654f4", ...] } }
+    consensusGenome: { id: { _in: ["018c6a24-1cbd-77fa-b123-73ebcc9654f4", ...] } }
   }) {
-	id
-	totalReads
-	mappedReads
-	...
+    id
+    totalReads
+    mappedReads
+    ...
   }
 }
 ```
@@ -353,34 +354,34 @@ query GetCGMetrics {
 ```gql
 query GetSampleMetadata {
   samples (where: ...) {
-	name
+    name
 
-	# Required metadata
-	sampleType
-	collectionDate
-	collectionLocation
-	waterControl
+    # Required metadata
+    sampleType
+    collectionDate
+    collectionLocation
+    waterControl
 
-	# Metadata inherited from sequencing reads
-	sequencingReads {
-	  edges {
-		node {
-		  nucleicAcid
-		}
-	  }
-	}
+    # Metadata inherited from sequencing reads
+    sequencingReads {
+      edges {
+        node {
+          nucleicAcid
+        }
+      }
+    }
 
-	# Custom metadata fields
-	metadatas {
-	  edges {
-		node {
-		  metadataField {
-			fieldName
-			description
-		  }
-		}
-	  }
-	}
+    # Custom metadata fields
+    metadatas {
+      edges {
+        node {
+          metadataField {
+            fieldName
+            description
+          }
+        }
+      }
+    }
   }
 }
 ```
