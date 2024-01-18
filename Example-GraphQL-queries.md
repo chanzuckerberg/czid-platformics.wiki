@@ -7,6 +7,8 @@
 |Uploaded file|InputFile table|File objects|
 |CG workflow run|WorkflowRun of type `consensus-genome`|Generic Workflow row and outputs are entities, e.g. `ConsensusGenome` entity|
 
+# Special fields
+You'll notice that all GraphQL types in the Entities service have both an `id` and an `_id` field. The `id` field contains a unique identifier for every object in our system, and is the value that we use to refer to objects internally. The `_id` field is *only* a helper field to enable relay clients to be able to perform object lookups from the base `node` type in our GraphQL graph! Please let the team know if you're relying on the `_id` field - we're hoping to deprecate it eventually.
 
 # Queries
 
