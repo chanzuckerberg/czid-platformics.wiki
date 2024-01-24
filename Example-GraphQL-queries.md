@@ -335,7 +335,7 @@ Then open that link in a new tab and Nextclade will use the signed URLs to run t
 
 ## Downloads
 
-### Download a single consensus genome
+### Download a single consensus genome output ("Download all" button on report page)
 
 Sample query (alternatively, you can fetch the `intermediate_outputs` attribute directly when you query ConsensusGenome to get info to populate the sample report page).
 
@@ -356,16 +356,21 @@ query getDownloadLink {
 
 ### Consensus genome - concatenate into one FASTA
 
-WIP
+Launch the `bulk_download` pipeline with parameters: { "action": "concatenate", "files": [ ... ] }
+
+(files are obtained from `ConsensusGenome.sequence`)
 
 ### Consensus genome - one FASTA per CG, all in 1 zip file
 
-WIP
+Launch the `bulk_download` pipeline with parameters: { "action": "zip", "files": [ ... ] }
+
+(files are obtained from `ConsensusGenome.sequence`)
 
 ### Intermediate output files
 
-WIP
+Launch the `bulk_download` pipeline with parameters: { "action": "zip", "files": [ ... ] }
 
+(files are obtained from `ConsensusGenome.intermediate_outputs`)
 
 ### CSV files for metadata and consensus genome metrics
 
