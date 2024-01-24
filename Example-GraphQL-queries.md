@@ -356,25 +356,25 @@ query getDownloadLink {
 
 ### Consensus genome - concatenate into one FASTA
 
-Launch the `bulk_download` pipeline with parameters: { "action": "concatenate", "files": [ ... ] }
+Launch the `bulk_download` pipeline with parameters: { "action": "concatenate", "files": [ file_ids ] }
 
 (files are obtained from `ConsensusGenome.sequence`)
 
 ### Consensus genome - one FASTA per CG, all in 1 zip file
 
-Launch the `bulk_download` pipeline with parameters: { "action": "zip", "files": [ ... ] }
+Launch the `bulk_download` pipeline with parameters: { "action": "zip", "files": [ file_ids ] }
 
 (files are obtained from `ConsensusGenome.sequence`)
 
 ### Intermediate output files
 
-Launch the `bulk_download` pipeline with parameters: { "action": "zip", "files": [ ... ] }
+Launch the `bulk_download` pipeline with parameters: { "action": "zip", "files": [ file_ids ] }
 
 (files are obtained from `ConsensusGenome.intermediate_outputs`)
 
 ### CSV files for metadata and consensus genome metrics
 
-In NextGen, this no longer goes through the bulk downloads system. Instead, FE makes a GQL query to fetch the information. With the result, we can generate a CSV file and [launch a download from that string](https://stackoverflow.com/a/18197341). That way, the FE can customize what information the CSV contains without having to modify the backend.
+In NextGen, this no longer goes through the bulk downloads system. Instead, FE makes a GQL query to fetch the information. With the result, we can generate a CSV file and [launch a download from that string](https://stackoverflow.com/a/18197341). That way, the FE can customize what information the CSV contains without having to modify the backend (does not create a BulkDownload entity)
 
 ```gql
 query GetCGMetrics {
@@ -422,6 +422,10 @@ query GetSampleMetadata {
   }
 }
 ```
+
+### List bulk downloads
+
+Can query entities for all BulkDownload entities
 
 
 
