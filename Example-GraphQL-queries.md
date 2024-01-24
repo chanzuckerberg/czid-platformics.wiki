@@ -492,3 +492,10 @@ query GetPage2 {
   }
 }
 ```
+
+# Workflows
+
+## Queries
+
+## Mutations
+
