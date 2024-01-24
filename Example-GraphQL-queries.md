@@ -369,7 +369,7 @@ WIP
 
 ### CSV files for metadata and consensus genome metrics
 
-In NextGen, this no longer goes through the bulk downloads system. Instead, FE makes a GQL query to fetch the information. With the result, we can generate a CSV file and launch a download from that string. That way, the FE can customize what information the CSV contains without having to modify the backend.
+In NextGen, this no longer goes through the bulk downloads system. Instead, FE makes a GQL query to fetch the information. With the result, we can generate a CSV file and [launch a download from that string](https://stackoverflow.com/a/18197341). That way, the FE can customize what information the CSV contains without having to modify the backend.
 
 ```gql
 query GetCGMetrics {
@@ -385,6 +385,7 @@ query GetCGMetrics {
 ```
 
 ```gql
+# If Metadata stored in Rails, can query Metadata tables in Rails and return JSON to FE
 query GetSampleMetadata {
   samples (where: ...) {
     name
@@ -408,16 +409,15 @@ query GetSampleMetadata {
     metadatas {
       edges {
         node {
-          metadataField {
-            fieldName
-            description
-          }
+          fieldName
+          value
         }
       }
     }
   }
 }
 ```
+
 
 
 # Pagination
