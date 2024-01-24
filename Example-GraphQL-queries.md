@@ -136,7 +136,25 @@ If a user uploads `sample1.fastq`, `sample2_R1.fastq`, and `sample2_R2.fastq`:
 
 ### Upload a file
 
-First mutation to create the entity:
+Mutation to create the Sample:
+
+```gql
+mutation CreateSample {
+  createSample(
+    input: {
+      name: "My sample 4",
+      sampleType: "Nasal Swab",
+      collectionLocation: "My backyard",
+      waterControl: false,
+      collectionId: 444
+    }
+  ) {
+    id
+  }
+}
+```
+
+Using the returned sample ID, create the SequencingRead:
 
 ```gql
 mutation CreateSequencingRead {
@@ -157,7 +175,7 @@ mutation CreateSequencingRead {
 }
 ```
 
-Pass in the id from the first mutation to the second mutation, which creates the file and links it to the entity:
+Pass in the id previous mutation, which creates the file and links it to the SequencingRead entity:
 
 ```gql
 mutation uploadFile {
