@@ -241,7 +241,7 @@ mutation createFile {
 
 ### Export to Nextclade
 
-#### If the user wants to upload a tree:
+**If the user wants to upload a tree:**
 
 Create a `PhylogeneticTree` entity:
 
@@ -287,7 +287,7 @@ mutation MarkAsComplete {
 
 The status should be SUCCESS, and you’ll get a downloadLink, which is a signed URL that we’ll use below to let Nextclade access that tree file.
 
-#### Concatenate Consensus Genomes
+**Concatenate Consensus Genomes**
 
 With the IDs of the consensus genomes selected in the UI, fetch the download links of all their FASTA files:
 
@@ -315,7 +315,7 @@ mutation ConcatenateConsensusGenomes {
 
 The result is a signed URL that lets you access the concatenated file.
 
-#### Export to Nextclade
+**Export to Nextclade**
 
 Now you have 1 signed URL for the phylogenetic tree, and 1 signed URL for the FASTA file containing all the consensus genomes the user wants to export to NextClade.
 
@@ -435,7 +435,7 @@ Can query entities for all BulkDownload entities
 
 For pagination, we currently support it for relay-style node/edge type queries (see example below).
 
-### Step 1: Create 3 SequencingReads, example:
+**Step 1: Create 3 SequencingReads, example:**
 
 ```gql
 mutation CreateSequencingReads {
@@ -455,7 +455,7 @@ mutation CreateSequencingReads {
 }
 ```
 
-### Step 2: Query page 1, where each page has 1 sequencing read:
+**Step 2: Query page 1, where each page has 1 sequencing read:**
 
 ```gql
 query GetPage1 {
@@ -476,7 +476,7 @@ query GetPage1 {
 }
 ```
 
-### Step 3: Query page 2
+**Step 3: Query page 2**
 
 ```gql
 query GetPage2 {
