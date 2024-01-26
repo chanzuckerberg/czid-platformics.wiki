@@ -46,22 +46,6 @@ query getReadsStats {
 }
 ```
 
-### Metadata in a project
-
-If you want to fetch metadata for a sample while you're already getting other info about it, you can query Samples -> Metadatas -> ....
-But if you want to populate the sidebar stats asynchronously, you can query Metadatas directly:
-
-```gql
-query getMetadataForProject {
-  metadatas (where: {
-    collectionId: { _eq: 444 }
-  }) {
-    field  # structure of metadatas in flux
-    value
-  }
-}
-```
-
 
 ### Get all samples/workflow runs and their status
 
@@ -109,18 +93,37 @@ query getConsensusGenomes {
         id
         name
         description
-        metadatas {
-          edges {
-            node {
-              value
-            }
-          }
-        }
+        # We will be getting metadata from Rails DB until after we launch mNGS
+        # metadatas {
+        #  edges {
+        #    node {
+        #      value
+        #    }
+        #  }
+        # }
         hostTaxon {
           name
         }
       }
     }
+  }
+}
+```
+
+### Metadata in a project
+
+**NOTE**: We will be fetching metadata from Rails DB until after mNGS is launched.
+
+If you want to fetch metadata for a sample while you're already getting other info about it, you can query Samples -> Metadatas -> ....
+But if you want to populate the sidebar stats asynchronously, you can query Metadatas directly:
+
+```gql
+query getMetadataForProject {
+  metadatas (where: {
+    collectionId: { _eq: 444 }
+  }) {
+    field  # structure of metadatas in flux
+    value
   }
 }
 ```
@@ -390,7 +393,7 @@ query GetCGMetrics {
 ```
 
 ```gql
-# If Metadata stored in Rails, can query Metadata tables in Rails and return JSON to FE
+# NOTE: If Metadata stored in Rails, can query Metadata tables in Rails and return JSON to FE
 query GetSampleMetadata {
   samples (where: ...) {
     name
