@@ -128,6 +128,68 @@ query getMetadataForProject {
 }
 ```
 
+### Sorting examples
+
+**Supported:**
+* We support ordering by the following directions: `asc`, `asc_nulls_first`, `asc_nulls_last`, `desc`, `desc_nulls_first`, `desc_nulls_last`
+* Sorting by multiple fields; we will apply sorting by the fields in the order they are passed in
+* Sorting in a nested query
+* Sorting by a related object's fields, IF the relationship is 1:1 (ex: sorting `consensusGenomes` by `metricsConsensusGenome` fields or `sequencingRead` fields)
+
+**Unsupported:**
+* Sorting by a related object's fields, if the relationship is 1:M (ex: sorting `samples` by `sequencingRead` fields)
+* Sort by a field, query for related objects, and include those objects even if the top level object doesn't exist (ex: sort `consensusGenomes` and include `samples`/`sequencingReads` data that don't have a `consensusGenome`)
+* Sorting aggregates
+
+**GAPS/IN PROGRESS:**
+* orderBy with related objects is currently implemented with an INNER join rather than an OUTER join, so some results might not be included. There is [a ticket](https://czi-tech.atlassian.net/browse/CZID-9349) to fix this, please let us know if this is a blocker and needs to be prioritized!
+* How to support sorting samples by a specific metadata field (ex: sort samples by metadata value, where metadata fieldName is "hostAge")
+
+#### Ordering samples by collectionLocation
+```gql
+query sortSamplesByLocation {
+  samples(orderBy: {collectionLocation: asc}) {
+    id
+  }
+}
+```
+
+#### Order samples by multiple columns
+Samples will be sorted in ascending order of `collectionLocation`; samples with the same `collectionLocation` will be listed in descending order of `collectionDate`.
+```gql
+query sortSamplesByMultipleColumns {
+  samples(orderBy: [{collectionLocation: asc}, {collectionDate: desc}]) {
+    id
+  }
+}
+```
+
+#### Get samples, with their sequencing reads sorted by their technology
+```gql
+query getSamplesWithSortedSequencingReads {
+  samples {
+    id
+    sequencingReads(orderBy: {technology: asc}) {
+      edges {
+        node {
+          id
+        }
+      }
+    }
+  }
+}
+```
+
+
+#### Order consensus genomes by total reads
+```gql
+query sortConsensusGenomesByTotalReads {
+  consensusGenomes(orderBy: {metrics: {totalReads: asc}}) {
+    id
+  }
+}
+```
+
 ---
 
 ## Upload
