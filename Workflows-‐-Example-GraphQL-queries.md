@@ -31,3 +31,31 @@ query GetAllExecutionIds {
 }
 ```
 
+### Get all Workflow Runs of a type for a given input entity 
+```gql
+query GetWorkflowRunsofType {
+  workflowRuns(
+    where: {entityInputs: {id: {_eq: "xxxxxx"}, entityType: {_eq: "Sequencing Read"}}, workflowVersion: {workflow: {name: {_eq: "consensus-genome"}}}}
+  ) {
+    executionId
+    id
+    outputsJson
+    ownerUserId
+    ...
+  }
+}
+```
+
+### Get all entity inputs with sample type
+
+```gql
+query GetEntityInputsofTypeSample {
+  workflowRunEntityInputs(where: {entityType: {_eq: "Sample"}}) {
+    entityType
+    fieldName
+    id
+    inputEntityId
+    producingRunId
+  }
+}
+```
