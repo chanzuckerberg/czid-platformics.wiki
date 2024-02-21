@@ -20,9 +20,24 @@ You'll notice that all GraphQL types in the Entities service have both an `id` a
 query getSampleCount {
   samplesAggregate(where: {
     collectionId: { _eq: 444 }
-    old_sample_id: { _eq: null }  # will be added in the future
+    railsSampleId: { _eq: null }
   }) {
     aggregate {
+      count
+    }
+  }
+}
+```
+
+### Count samples grouped by project
+
+```gql
+query getSampleCount {
+  samplesAggregate {
+    aggregate {
+      groupBy {
+        collectionId
+      }
       count
     }
   }
@@ -41,6 +56,40 @@ query getReadsStats {
         mappedReads
         totalReads
       }
+    }
+  }
+}
+```
+
+### Get samples and the count of their SequencingReads, grouped by technology
+```gql
+query getSamplesWithSequencingReadCounts {
+  samples {
+    sequencingReadsAggregate {
+      aggregate {
+        count
+        groupBy {
+          technology
+        }
+      }
+    }
+    id
+  }
+}
+```
+
+### Get count of SequencingReads, grouped by technology and Taxon name
+```gql
+query getSequencingReadCount {
+  sequencingReadsAggregate {
+    aggregate {
+      groupBy {
+        technology
+        taxon {
+          name
+        }
+      }
+      count
     }
   }
 }
