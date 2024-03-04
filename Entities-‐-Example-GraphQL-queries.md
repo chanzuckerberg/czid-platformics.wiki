@@ -610,3 +610,18 @@ query GetPage2 {
   }
 }
 ```
+
+## Top-level pagination
+
+We currently support top-level pagination by providing `limit` and `offset` inputs. There is [a ticket](https://czi-tech.atlassian.net/browse/CZID-8682) to extend Relay to top-level queries in the future.
+
+Note that if you include `offset` as an input, `limit` is also required.
+
+**In ascending order by name, get 5 samples with an offset of 10**
+```gql
+query GetSamples {
+  samples(orderBy: {name: asc}, limitOffset: {limit: 5, offset: 10}) {
+    name
+  }
+}
+```
