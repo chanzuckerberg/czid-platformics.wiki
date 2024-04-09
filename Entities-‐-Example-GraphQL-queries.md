@@ -542,6 +542,56 @@ query GetSampleMetadata {
 Can query entities for all BulkDownload entities
 
 
+## Soft-deleted data
+Soft-deleted data (i.e. objects where the `deletedAt` timestamp is not `null`) is filtered out of query results by default. The client can still fetch soft-deleted data if it's specifically requested.
+
+For example, if there are 5 total samples, but 2 have been soft-deleted:
+* This query:
+  ```gql
+  query MyQuery {
+    samples {
+      id
+    }
+  }
+  ```
+  will return the 3 non-deleted samples.
+
+* And this query:
+  ```gql
+  query MyQuery {
+    samples(where: {deletedAt: {_is_null: false}}) {
+      id
+    }
+  }
+  ```
+  will return the 2 soft-deleted samples.
+
+
+This also applies to aggregate queries, so:
+* This query:
+  ```gql
+  query MyQuery {
+    samplesAggregate {
+      aggregate {
+        count
+      }
+    }
+  }
+  ```
+  will return `{count: 3}`.
+
+* And this query:
+  ```gql
+  query MyQuery {
+    samplesAggregate(where: {deletedAt: {_is_null: false}}) {
+      aggregate {
+        count
+      }
+    }
+  }
+  ```
+  will return `{count: 2}`.
+
 
 # Pagination
 
